@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# asdf contract: print every installable version, oldest to newest,
+# space-separated on a single line.
+
+plugin_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# shellcheck source=../lib/utils.bash
+source "${plugin_dir}/lib/utils.bash"
+
+versions="$(list_all_versions | sort_versions | tr '\n' ' ')"
+echo "${versions}"

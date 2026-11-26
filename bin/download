@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# asdf contract: download the release artifact for $ASDF_INSTALL_VERSION into
+# $ASDF_DOWNLOAD_PATH. We cache the npm package tarball for provenance; note that
+# `npm install` in bin/install still resolves the dependency tree from the registry.
+
+plugin_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# shellcheck source=../lib/utils.bash
+source "${plugin_dir}/lib/utils.bash"
+
+[ -n "${ASDF_INSTALL_VERSION:-}" ] || fail "ASDF_INSTALL_VERSION is required"
+[ -n "${ASDF_DOWNLOAD_PATH:-}" ] || fail "ASDF_DOWNLOAD_PATH is required"
+
+version="${ASDF_INSTALL_VERSION}"
+tarball="${NPM_PACKAGE}-${version}.tgz"
+tarball_url="${REGISTRY}/-/${tarball}"
+
+mkdir -p "${ASDF_DOWNLOAD_PATH}"
+echo "* Downloading ${TOOL_NAME} ${version} from npm..."
+curl -fsSL "${tarball_url}" -o "${ASDF_DOWNLOAD_PATH}/${tarball}" ||
+	fail "could not download ${tarball_url} (is ${version} a published version?)"

@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# asdf contract: install $ASDF_INSTALL_VERSION into $ASDF_INSTALL_PATH so that
+# asdf can shim everything under $ASDF_INSTALL_PATH/bin.
+
+plugin_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# shellcheck source=../lib/utils.bash
+source "${plugin_dir}/lib/utils.bash"
+
+[ -n "${ASDF_INSTALL_VERSION:-}" ] || fail "ASDF_INSTALL_VERSION is required"
+[ -n "${ASDF_INSTALL_PATH:-}" ] || fail "ASDF_INSTALL_PATH is required"
+
+command -v npm >/dev/null 2>&1 ||
+	fail "npm not found. Install Node.js first (e.g. 'asdf install nodejs latest' or a system Node >=18)."
+
+version="${ASDF_INSTALL_VERSION}"
+install_path="${ASDF_INSTALL_PATH}"
+downloaded_tgz="${ASDF_DOWNLOAD_PATH:-}/${NPM_PACKAGE}-${version}.tgz"
+
+# Prefer the tarball cached by bin/download; otherwise pull the version from npm.
+if [ -f "${downloaded_tgz}" ]; then
+	source_spec="${downloaded_tgz}"
+else
+	source_spec="${NPM_PACKAGE}@${version}"
+fi
+
+echo "* Installing ${TOOL_NAME} ${version} with npm into ${install_path}..."
+# --prefix puts the bin at $install_path/bin/caelo and the package (with its full
+# dependency closure, so '--mcp' works) under $install_path/lib/node_modules.
+npm install -g "${source_spec}" --prefix "${install_path}" ||
+	fail "npm install of ${source_spec} failed"
+
+if [ ! -e "${install_path}/bin/${TOOL_NAME}" ]; then
+	fail "expected ${install_path}/bin/${TOOL_NAME} after install, but it is missing"
+fi
+
+echo "* ${TOOL_NAME} ${version} installed. Try: caelo ."
