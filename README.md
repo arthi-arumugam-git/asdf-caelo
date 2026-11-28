@@ -2,8 +2,8 @@
 
 Caelo is Irth Labs' free local developer security tool. It checks project files for exposed keys, permissive access rules and configuration issues. Irth Labs separately reviews AI-built products and cleans up business data for AI. Caelo does not clean or change business data.
 
-An [asdf](https://asdf-vm.com) plugin for [Caelo](https://caelo.sh): a free, local security
-scanner for apps built with AI coding tools (Lovable, Bolt, Cursor, v0, Replit). Caelo runs
+An [asdf](https://asdf-vm.com) plugin for [Caelo](https://caelo.sh): a free, local developer security
+scanner. Caelo runs
 entirely on your machine: it reads files, uploads nothing, and redacts secret values. By
 Irth Labs.
 
