@@ -1,6 +1,6 @@
 # asdf-caelo
 
-Caelo is Irth Labs' free local developer security tool. It checks project files for exposed keys, permissive access rules and configuration issues. Irth Labs separately reviews AI-built products and cleans up business data for AI. Caelo does not clean or change business data.
+Caelo is Irth Labs' free local developer security tool. It checks project files for exposed keys, permissive access rules and configuration issues. Irth Labs separately finds and fixes security flaws in AI-built products and cleans up business data for AI. Caelo does not clean or change business data.
 
 An [asdf](https://asdf-vm.com) plugin for [Caelo](https://caelo.sh): a free, local developer security
 scanner. Caelo runs
@@ -18,7 +18,7 @@ If you use **mise** (the modern asdf-compatible runtime), you do **not** need th
 all. mise has a built-in npm backend:
 
 ```bash
-mise use -g npm:caelo        # or: mise use npm:caelo@0.1.1
+mise use -g npm:caelo        # or: mise use npm:caelo@0.1.4
 caelo .
 ```
 
@@ -38,7 +38,7 @@ asdf install nodejs latest
 asdf global nodejs latest
 
 # 3. Install Caelo
-asdf install caelo latest       # or a specific version, e.g. 0.1.1
+asdf install caelo latest       # or a specific version, e.g. 0.1.4
 asdf global caelo latest
 ```
 
@@ -52,7 +52,7 @@ caelo --mcp       # run Caelo as an MCP server over stdio
 Pin it for a project by adding a line to `.tool-versions`:
 
 ```
-caelo 0.1.1
+caelo 0.1.4
 ```
 
 ## How it works
